@@ -1,12 +1,16 @@
 # Using jMAVSim With AutoQuad
 
+###### Warning: work in progress! Some links and details may still be missing.
+
+## Setup
+
 First you will need some "things."
 
-1. AutoQuad M4 board (any version).
-2. jMAVSim (obviously), a version from **this** repository. Either build it yourself (see main readme) or download a pre-built archive (check Releases section in this GitHub repo).
-3. AutoQuad firmware built with Maxim Paperno's HILS library (the firmware binary will typically have "_hils" appended in the name).
-4. A decently fast computer with a 64-bit operating system (Windows/Linux/OS X) -- at least a 2+GHz quad-core with fast graphics is recommended (this is really just a guess, minimum system specs not determined yet).
-5. 64-bit Java 8. You can check to see which one you have already by going to a command line and running `java -showversion`  It should say "version 1.8.whatever," and something about 64-bit and "mixed mode".  If not, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim). 
+1. **AutoQuad M4** board (any version).
+2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main readme) or download a pre-built archive (check Releases section in this GitHub repo).
+3. AutoQuad firmware built with Maxim Paperno's **HILS** library (the firmware binary will typically have "_hils" appended in the name).
+4. A decently fast computer with a **64-bit** operating system (Windows/Linux/OS X) -- at least a 2+GHz quad-core with fast graphics is recommended (this is really just a guess, minimum system specs not determined yet).
+5. **64-bit Java 8**. You can check to see which one you have already by going to a command line and running `java -showversion`  It should say "version 1.8.whatever," and something about 64-bit and "mixed mode".  If not, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim). 
 6. Optional - another way to connect to the AQ M4 for a telemetry link (serial USB adapter, bluetooth, etc) -- you will not be able to use USB port while Sim is running.
 7. A good USB cable.  (Saved the easiest for last!)
 
@@ -42,7 +46,7 @@ The most likely problem is going to be performance issues.  The computer running
 
 Anyway, if you run into performance issues, here are some things to try:
 
-* Try running the sim a bit slower.  Use the `r <Hz>` startup option, where "<Hz>" is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  400 is minimum and will not be as smooth, but should still work.
+* Try running the sim a bit slower.  Use the `r <Hz>` startup option, where `<Hz>` is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  400 is minimum and will not be as smooth, but should still work.
 * Turn off anti-aliasing. Use the `-no-aa` option with jMAVSim, but keep in mind that your graphics driver may override the application settings (the graphics driver options would need to be set to "allow application to decide" or something similar.
 * Hide the HUD after startup -- use the `H` key.
 * Make sure nothing else is running on your computer.  **Especially anti-virus** programs or other "invasive species" of that sort.  Seriously, most people have no idea how much junk is running in the background on their computer, a lot of which they never even use.  And then they complain that their computer is slow...  oy!  OK, sorry, but I hope you get the idea.  :)
