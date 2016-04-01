@@ -1,0 +1,48 @@
+# Using jMAVSim With AutoQuad
+
+First you will need some "things."
+
+1. AutoQuad M4 board (any version).
+2. jMAVSim (obviously), a version from **this** repository. Either build it yourself (see main readme) or download a pre-built archive (check Releases section in this GitHub repo).
+3. AutoQuad firmware built with Maxim Paperno's HILS library (the firmware binary will typically have "_hils" appended in the name).
+4. A decently fast computer with a 64-bit operating system (Windows/Linux/OS X) -- at least a 2+GHz quad-core with fast graphics is recommended (this is really just a guess, minimum system specs not determined yet).
+5. 64-bit Java 8. You can check to see which one you have already by going to a command line and running `java -showversion`  It should say "version 1.8.whatever," and something about 64-bit and "mixed mode".  If not, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim). 
+6. Optional - another way to connect to the AQ M4 for a telemetry link (serial USB adapter, bluetooth, etc) -- you will not be able to use USB port while Sim is running.
+7. A good USB cable.  (Saved the easiest for last!)
+
+Now get your M4 and USB cable ready -- save the current onboard params if you care about them.  You will not be able to use Mavlink over the USB link (while sim is running) so you'll probably also want a serial/BT connection ready to go, it's much simpler to set up that way.  You can also run QGC on a separate computer from the sim (for performance reasons or just to have a 2nd screen).
+
+The attached params file has all the required settings to match the sim (and some PID/Quatos tuning).  It does not include stuff like radio setup, comm settings, and so on... those are up to you. Just set it up like you would any normal quad.  The params are set for Quatos.  To use PIDs, just load a predefined Quad X mix, save and reboot.  The Quatos mixing table is available here to make it simpler to switch back.
+
+Make sure your voltage source is correct... it doesn't matter how many "cells" you fly with, as long as it's some voltage that somewhat resembles a LiPo pack.  It doesn't have to be precise (eg. mine's powered with 12V from a wall-wart which is detected as 3 cells.)
+
+Basically pretend like you're going to fly this thing for real and set it up the way you want (but start with the tunings provided).   
+
+If you downloaded a pre-built jmavsim_run.jar file, place it any folder of your choice. Either way, get a command prompt ready in the folder with the .jar file (Windows tip: shift-right-click on a folder in Explorer tree view to get a convenient "Open command window here" option). 
+
+Let's make sure jMAVSim runs at all...  At that command prompt, enter:
+
+`java -jar jmavsim_run.jar -h`
+
+You should see some help text.  If you get a Java error... read it and make a record of it. Do the java version check again to make sure you're running 64b Java in that cmd-prompt.  If you get the help text, read that too... ;-) Especially the last part about different key commands to use while in the sim window.  You can switch views and such.  Especially useful is hitting SPACE bar after you crash! 
+
+Assuming that worked, now boot up your AQ and connect the USB cable.  Make sure no other program is using the AQ COM port (eg. QGC, which may re-connect to the USB port automatically in some cases).  Now finally we can run the sim:
+
+`java -jar jmavsim_run.jar -ap aq -serial COM20 2400`
+
+Replace `COM20` with your USB com port.  The `2400` part (baud rate) is important.  You can use other command-line options which you saw in the help text (eg. `-max` to start the simulator in a maximized window).  Keep the `-ap aq` part unless you know that is already the default MAV type (from looking at the help text).
+
+If all goes well you should see the simulator 3D view come up, and then you should see a message about "Init Mavlink", and then "MSG: HILS: Simulation mode enabled" (or similar).  All text messages from AQ show up in the simulator window.
+
+That's it... now arm the 'copter and go fly!  Press `F1` key to get a list of all available key commands.  Remember, SPACE bar resets everything, and also resets the AQ UKF back to defaults (otherwise it may get confused about the current orientation & position).  You may need to give the UKF a few moments to settle down after a reset (watch the HUD in QGC to see what's going on in real-time).
+
+## Troubleshooting
+
+The most likely problem is going to be performance issues.  The computer running jMAVSim is being asked to do a lot at once, and it needs to do it as near real-time as possible.  Which desktop operating systems aren't always good at.  Then there's also the 3D graphics involved, which isn't something Java is especially known for.
+
+Anyway, if you run into performance issues, here are some things to try:
+
+* Try running the sim a bit slower.  Use the `r <Hz>` startup option, where "<Hz>" is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  400 is minimum and will not be as smooth, but should still work.
+* Turn off anti-aliasing. Use the `-no-aa` option with jMAVSim, but keep in mind that your graphics driver may override the application settings (the graphics driver options would need to be set to "allow application to decide" or something similar.
+* Hide the HUD after startup -- use the `H` key.
+* Make sure nothing else is running on your computer.  **Especially anti-virus** programs or other "invasive species" of that sort.  Seriously, most people have no idea how much junk is running in the background on their computer, a lot of which they never even use.  And then they complain that their computer is slow...  oy!  OK, sorry, but I hope you get the idea.  :)
