@@ -7,7 +7,7 @@
 First you will need some "things."
 
 1. **AutoQuad M4** board (any version).
-2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main [README](../../blob/master/README.md#troubleshooting)) or download a pre-built archive (check Releases section in this GitHub repo).
+2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main [README](../../blob/master/README.md#troubleshooting)) or download a pre-built archive (check [Releases](../../releases) section in this GitHub repo).
 3. AutoQuad firmware built with Maxim Paperno's **HILS** library (the firmware binary will typically have "-hils" appended in the name, eg.  `aqfc-mp-vX.Y.ZZZZ-hwv8.6-hils.bin`).
 4. A decently **fast computer** with a **64-bit** operating system (Windows/Linux/OS X) -- at least a 2+GHz quad-core with **fast graphics** is recommended (this is really just a guess, minimum system specs not determined yet).
 5. **64-bit Java 8**. You can check to see which one you have already by going to a command line and running `java -showversion`  You need to output similar to below (note the version "1.8.x" and "64-Bit Server VM" parts).  If you don't see this, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim).  
@@ -24,7 +24,7 @@ Make sure your voltage source is correct... it doesn't matter how many "cells" y
 
 Basically pretend like you're going to fly this thing for real and set it up the way you want (but start with the tunings provided).   
 
-If you downloaded a pre-built jmavsim_run.jar file, place it any folder of your choice. Either way, get a command prompt ready in the folder with the .jar file (Windows tip: shift-right-click on a folder in Explorer tree view to get a convenient "Open command window here" option). 
+If you downloaded a pre-built zip archive of jMAVSim, unzip it into any folder of your choice. Get a command prompt ready in the folder with the .jar file (Windows tip: shift-right-click on a folder in Explorer tree view to get a convenient "Open command window here" option). 
 
 Let's make sure jMAVSim runs at all...  At that command prompt, enter:
 
