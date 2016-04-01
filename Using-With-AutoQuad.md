@@ -50,3 +50,5 @@ Anyway, if you run into performance issues, here are some things to try:
 * Turn off anti-aliasing. Use the `-no-aa` option with jMAVSim, but keep in mind that your graphics driver may override the application settings (the graphics driver options would need to be set to "allow application to decide" or something similar.
 * Hide the HUD after startup -- use the `H` key.
 * Make sure nothing else is running on your computer.  **Especially anti-virus** programs or other "invasive species" of that sort.  Seriously, most people have no idea how much junk is running in the background on their computer, a lot of which they never even use.  And then they complain that their computer is slow...  oy!  OK, sorry, but I hope you get the idea.  :)
+
+Check the main [README](../../blob/master/README.md#troubleshooting) for more troubleshooting ideas.
