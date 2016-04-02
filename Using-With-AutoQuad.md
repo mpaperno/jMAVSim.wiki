@@ -14,8 +14,8 @@ First you will need some "things."
     `java version "1.8.0_74"`  
     `Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)`
 6. Optional - another way to connect to the AQ M4 for a telemetry link (serial USB adapter, bluetooth, etc) -- you will not be able to use USB port while Sim is running.
-7. AQ setup [params file](/mpaperno/jMAVSim/wiki/etc/HILS-test-PARAMS.txt) and (optionally) Quatos [motor mix file](/mpaperno/jMAVSim/wiki/etc/HILS-quatos-test.mix).
-7. A good USB cable.  (Saved the easiest for last!)
+7. AQ setup [params file](/mpaperno/jMAVSim/wiki/etc/HILS-test-PARAMS.txt) and (optionally) Quatos [motor mix file](/mpaperno/jMAVSim/wiki/etc/HILS-quatos-test.mix). (Right-click the links and Save As...)
+7. A good USB cable.  (Saved the easiest for last! ;-) )
 
 Now get your M4 and USB cable ready -- save the current onboard params if you care about them.  You will not be able to use Mavlink over the USB link (while sim is running) so you'll probably also want a serial/BT connection ready to go, it's much simpler to set up that way.  You can also run QGC on a separate computer from the sim (for performance reasons or just to have a 2nd screen).
 
