@@ -7,8 +7,8 @@
 First you will need some "things."
 
 1. **AutoQuad M4** board (any version).
-2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main [README](/mpaperno/jMAVSim/blob/master/README.md#troubleshooting)) or download a pre-built archive (check [Releases](/mpaperno/jMAVSim/releases) section in this GitHub repo).
-3. AutoQuad firmware built with Maxim Paperno's **HILS** library (the firmware binary will typically have "-hils" appended in the name, eg.  `aqfc-mp-vX.Y.ZZZZ-hwv8.6-hils.bin`).
+2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main [README](/mpaperno/jMAVSim/blob/master/README.md)) or download a pre-built archive (check [Releases](/mpaperno/jMAVSim/releases) section in this GitHub repo).
+3. AutoQuad firmware built with Maxim Paperno's **HILS** library (the firmware binary will typically have "-hils" appended in the name, eg.  `aqfc-mp-vX.Y.ZZZZ-hwv8.6-quatos-hils.bin`).
 4. A decently **fast computer** with a **64-bit** operating system (Windows/Linux/OS X) -- at least a 2+GHz quad-core with **fast graphics** is recommended (this is really just a guess, minimum system specs not determined yet).
 5. **64-bit Java 8**. You can check to see which one you have already by going to a command line and running `java -showversion`  You need to output similar to below (note the version "1.8.x" and "64-Bit Server VM" parts).  If you don't see this, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim).  
     `java version "1.8.0_74"`  
