@@ -8,13 +8,13 @@ First you will need some "things."
 
 1. **AutoQuad M4** board (any version).
 2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main [README](/mpaperno/jMAVSim/blob/master/README.md)) or download a pre-built archive (check [Releases](/mpaperno/jMAVSim/releases) section in this GitHub repo).
-3. AutoQuad firmware built with Maxim Paperno's **HILS** library (the firmware binary will typically have "-hils" appended in the name, eg.  `aqfc-mp-vX.Y.ZZZZ-hwv8.6-quatos-hils.bin`).
+3. AutoQuad firmware built with Maxim Paperno's **HILSim for AutoQuad** library (the firmware binary will typically have "-hils" appended in the name, eg.  `aqfc-mp-vX.Y.ZZZZ-hwv8.6-quatos-hils.bin`).
 4. A decently **fast computer** with a **64-bit** operating system (Windows/Linux/OS X) -- at least a 2+GHz quad-core with **fast graphics** is recommended (this is really just a guess, minimum system specs not determined yet).
-5. **64-bit Java 8**. You can check to see which one you have already by going to a command line and running `java -showversion`  You need to output similar to below (note the version "1.8.x" and "64-Bit Server VM" parts).  If you don't see this, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim).  
+5. **64-bit Java 8**. You can check to see which one you have already by going to a command line and running `java -showversion`  You need to see output similar to below (note the version "1.8.x" and "64-Bit Server VM" parts).  If you don't see this, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim).  
     `java version "1.8.0_74"`  
     `Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)`
 6. Optional - another way to connect to the AQ M4 for a telemetry link (serial USB adapter, bluetooth, etc) -- you will not be able to use USB port while Sim is running.
-7. AQ setup [params file](/mpaperno/jMAVSim/wiki/etc/HILS-test-PARAMS.txt) and Quatos [motor mix file](/mpaperno/jMAVSim/wiki/etc/HILS-quatos-test.mix).
+7. AQ setup [params file](/mpaperno/jMAVSim/wiki/etc/HILS-test-PARAMS.txt) and (optionally) Quatos [motor mix file](/mpaperno/jMAVSim/wiki/etc/HILS-quatos-test.mix).
 7. A good USB cable.  (Saved the easiest for last!)
 
 Now get your M4 and USB cable ready -- save the current onboard params if you care about them.  You will not be able to use Mavlink over the USB link (while sim is running) so you'll probably also want a serial/BT connection ready to go, it's much simpler to set up that way.  You can also run QGC on a separate computer from the sim (for performance reasons or just to have a 2nd screen).
@@ -37,9 +37,17 @@ Assuming that worked, now boot up your AQ and connect the USB cable.  Make sure 
 
 `java -jar jmavsim_run.jar -ap aq -serial COM20 2400`
 
-Replace `COM20` with your USB com port.  The `2400` part (baud rate) is important.  You can use other command-line options which you saw in the help text (eg. `-max` to start the simulator in a maximized window).  Keep the `-ap aq` part unless you know that is already the default MAV type (from looking at the help text).  See note for **OS X** at the bottom of this page in Troubleshooting page.
+Replace `COM20` with your USB com port.  The `2400` part (baud rate) is important.  You can use other command-line options which you saw in the help text (eg. `-max` to start the simulator in a maximized window).  Keep the `-ap aq` part unless you know that is already the default MAV type (from looking at the help text).  See note for **OS X** at the bottom of this page under Troubleshooting.
 
-If all goes well you should see the simulator 3D view come up, and then you should see a message about `Init MAVLink`, and then `MSG: HILSIM: Simulation mode enabled` and `MSG: HILSIM: UKF reset completed.` (or similar).  All text messages from AQ show up in the simulator window.
+If all goes well you should see the simulator 3D view come up, and then you should see a startup message sequence like (or similar to) this:
+
+```
+Init MAVLink
+MSG: HILSIM: Simulation mode enabled
+MSG: HILSIM: UKF reset completed.
+``` 
+
+All text messages from AQ show up in the simulator window with "MSG:" prepended. "HILSIM:" indicates a message from the HILS code running on AQ.
 
 That's it... now arm the 'copter and go fly!  
 
