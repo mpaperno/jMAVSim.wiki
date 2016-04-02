@@ -7,14 +7,14 @@
 First you will need some "things."
 
 1. **AutoQuad M4** board (any version).
-2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main [README](../../blob/master/README.md#troubleshooting)) or download a pre-built archive (check [Releases](../../releases) section in this GitHub repo).
+2. jMAVSim (obviously), a version from **this repository**. Either build it yourself (see main [README](/mpaperno/jMAVSim/blob/master/README.md#troubleshooting)) or download a pre-built archive (check [Releases](/mpaperno/jMAVSim/releases) section in this GitHub repo).
 3. AutoQuad firmware built with Maxim Paperno's **HILS** library (the firmware binary will typically have "-hils" appended in the name, eg.  `aqfc-mp-vX.Y.ZZZZ-hwv8.6-hils.bin`).
 4. A decently **fast computer** with a **64-bit** operating system (Windows/Linux/OS X) -- at least a 2+GHz quad-core with **fast graphics** is recommended (this is really just a guess, minimum system specs not determined yet).
 5. **64-bit Java 8**. You can check to see which one you have already by going to a command line and running `java -showversion`  You need to output similar to below (note the version "1.8.x" and "64-Bit Server VM" parts).  If you don't see this, you need to go to the [Java downloads page](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and grab the latest 64-bit version of the JRE for your OS (or the JDK if you want to be able to make changes to jMAVSim).  
     `java version "1.8.0_74"`  
     `Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)`
 6. Optional - another way to connect to the AQ M4 for a telemetry link (serial USB adapter, bluetooth, etc) -- you will not be able to use USB port while Sim is running.
-7. AQ setup [params file](../etc/HILS-test-PARAMS.txt) and Quatos [motor mix file](../etc/HILS-quatos-test.mix).
+7. AQ setup [params file](/mpaperno/jMAVSim/wiki/etc/HILS-test-PARAMS.txt) and Quatos [motor mix file](/mpaperno/jMAVSim/wiki/etc/HILS-quatos-test.mix).
 7. A good USB cable.  (Saved the easiest for last!)
 
 Now get your M4 and USB cable ready -- save the current onboard params if you care about them.  You will not be able to use Mavlink over the USB link (while sim is running) so you'll probably also want a serial/BT connection ready to go, it's much simpler to set up that way.  You can also run QGC on a separate computer from the sim (for performance reasons or just to have a 2nd screen).
@@ -41,7 +41,17 @@ Replace `COM20` with your USB com port.  The `2400` part (baud rate) is importan
 
 If all goes well you should see the simulator 3D view come up, and then you should see a message about `Init MAVLink`, and then `MSG: HILSIM: Simulation mode enabled` and `MSG: HILSIM: UKF reset completed.` (or similar).  All text messages from AQ show up in the simulator window.
 
-That's it... now arm the 'copter and go fly!  Press `F1` key to get a list of all available key commands.  Remember, SPACE bar resets everything, and also resets the AQ UKF back to defaults (otherwise it may get confused about the current orientation & position).  You may need to give the UKF a few moments to settle down after a reset (watch the HUD in QGC to see what's going on in real-time).
+That's it... now arm the 'copter and go fly!  
+
+## Notes
+
+Press `F1` key to get a list of all available key commands. **SPACE bar resets everything**, and also resets the AQ UKF (filter) back to defaults (otherwise it may get confused about the current orientation & position).  You may need to give the UKF a few moments to settle down after a reset (watch the HUD in QGC to see what's going on in real-time).
+
+Some touches with the ground are "survivable" but if you really drill it in, just hit SPACE to reset.  
+
+The MR modeled by the simulation is, by default, is a small **250g, 200mm dia. X-quad with 5" rotors** (roughly, anyway).  It can be tuned (via AQ settings) to very agile or docile, as you prefer.  This does mean that if the wind in the simulation gets too strong, it will carry the little thing away (just like in real life!).  It also means that the **1kg Quatos license** which came with your AQ M4 will work in the sim.  The PID controller works fine as well.
+
+There is also a **gimbal/camera** modeled in the sim (the funny "clown ball" dangling underneath the model).  If you set up your AQ with gimbal outputs, the simulated gimbal will be controlled as well.  It doesn't matter which port(s) you specify for the gimbal output(s), just use any available.  To view from the gimbal camera, press the `G` key in the sim.  You will most likely need to tune the AQ gimbal settings to smooth out the gimbal movements.
 
 ## Troubleshooting
 
@@ -51,13 +61,13 @@ Anyway, if you run into performance issues, here are some things to try:
 
 * If you have a decent amount of RAM in the computer (you should!), tell Java to use more of it.  Add `-Xmx512m` option to your startup command, like so:  
     `java -Xmx512m -jar jmavsim_run.jar ...`  
-    You can specify more than 512MB, though it shouldn't be necessary.
-* Try running the sim a bit slower.  Use the `r <Hz>` startup option, where `<Hz>` is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  400 is minimum and will not be as smooth, but should still work.
+    Where _512m_ is the size in MB. You can specify more than 512MB (eg. `1g` for 1GB), though it shouldn't be necessary.
+* Try running the sim a bit slower.  Use the `-r <Hz>` startup option, where `<Hz>` is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  400 is minimum and will not be as smooth, but should still work.
 * Turn off anti-aliasing. Use the `-no-aa` option with jMAVSim, but keep in mind that your graphics driver may override the application settings (the graphics driver options would need to be set to "allow application to decide" or something similar.
 * Hide the HUD after startup -- use the `H` key.
-* Make sure nothing else is running on your computer.  **Especially anti-virus** programs or other "invasive species" of that sort.  Seriously, most people have no idea how much junk is running in the background on their computer, a lot of which they never even use.  And then they complain that their computer is slow...  oy!  OK, sorry, but I hope you get the idea.  :)
+* Make sure nothing else is running on your computer.  **Especially anti-virus** programs or other "invasive species" of that sort.  Many people don't realize how much junk is running in the background on their computer, a lot of which they never even use.  AV can cause your computer to seem to freeze up for some moments, which definitely won't be good for the simulator (remember that thing about real-time?).
 
-Check the main [README](../../blob/master/README.md#troubleshooting) for more troubleshooting ideas.  
+Check the main [README](/mpaperno/jMAVSim/blob/master/README.md#troubleshooting) for more troubleshooting ideas.  
 
 On **OS X** you will most likely need to add the `-Djava.ext.dirs=` option mentioned in the readme. Like this:
 
