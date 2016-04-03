@@ -33,7 +33,7 @@ Let's make sure jMAVSim runs at all...  At that command prompt, enter:
 
 You should see some help text.  If you get a Java error... read it and make a record of it. Do the java version check again to make sure you're running 64b Java in that cmd-prompt.  If you get the help text, read that too... ;-) Especially the last part about different key commands to use while in the sim window.  You can switch views and such.  Especially useful is hitting SPACE bar after you crash! 
 
-Assuming that worked, now boot up your AQ and connect the USB cable.  Make sure no other program is using the AQ COM port (eg. QGC, which may re-connect to the USB port automatically in some cases).  Now finally we can run the sim:
+Assuming that worked, now boot up your AQ and connect the USB cable. **Make sure the USB port is active on the computer before starting jMAVSim** (device recognized, port present) -- otherwise you will get an "ugly" error when starting the sim. Also make sure no other program is using the AQ COM port (eg. QGC, which may re-connect to the USB port automatically in some cases).  Now finally we can run the sim:
 
 `java -jar jmavsim_run.jar -ap aq -serial COM20 2400`
 
@@ -63,7 +63,9 @@ There is also a **gimbal/camera** modeled in the sim (the funny "clown ball" dan
 
 ## Troubleshooting
 
-The most likely problem is going to be performance issues.  The computer running jMAVSim is being asked to do a lot at once, and it needs to do it as near real-time as possible.  Which desktop operating systems aren't always good at.  Then there's also the 3D graphics involved, which isn't something Java is especially known for.
+If you get an error when starting jMAVSim, try to find the "normal human" readable part in the message (between all the code-and-geek-looking stuff).  Sometimes it will actually make sense, like when it tries to tell you that it **can't open the serial (COM) port you specified** (this is the most common error).  In any case, someone will need to know what the error said before they can possibly help you diagnose the issue, so don't just ignore it.
+
+Other than actually starting the sim, the most likely problem is going to be performance issues.  The computer running jMAVSim is being asked to do a lot at once, and it needs to do it as near real-time as possible.  Which desktop operating systems aren't always good at.  Then there's also the 3D graphics involved, which isn't something Java is especially known for.
 
 Anyway, if you run into performance issues, here are some things to try:
 
