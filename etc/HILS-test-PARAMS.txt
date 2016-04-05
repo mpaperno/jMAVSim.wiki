@@ -1,5 +1,6 @@
 # Onboard parameters for HILS
 
+# tuning params - these intial ones work OK but feel free to change them if desired
 CTRL_TLT_ANG_D	                     2900
 CTRL_TLT_ANG_DM	                      725
 CTRL_TLT_ANG_F	           0.209999993443
@@ -59,6 +60,25 @@ NAV_SPEED_OM	                       40
 NAV_SPEED_P	                          5.5
 NAV_SPEED_PM	                       30
 
+QUATOS_ENABLE	                        1
+QUATOS_AM1	                           10
+QUATOS_AM2	                           20
+QUATOS_L1_K1	                        7
+QUATOS_MAX_OUT	                        5
+QUATOS_PROP_K1	                       80
+
+# The gimbal outputs are optional
+GMBL_PITCH_PORT	                        7
+GMBL_TILT_PORT	                        7
+GMBL_ROLL_PORT	                        8
+
+# The rest of the params below have to match the simulator setup, so do not change them.
+# The motor outputs can be moved to any port however, it doesn't matter which 4 are used, 
+#   as long as the overall mix is preserved.
+# For PID controller, just use a standard Quad-X mix from QGC, on any 4 ports.
+
+CTRL_FACT_THRO	                     0.51
+
 IMU_FLIP	                            0
 IMU_MAG_DECL	                     2.13
 IMU_MAG_INCL	                   -63.32
@@ -72,12 +92,6 @@ MOT_VALUE2T_A1	                 0.902966
 MOT_VALUE2T_A2	               0.00535306
 MOT_VALUE_SCAL	                      100
 
-QUATOS_ENABLE	                        1
-QUATOS_AM1	                           10
-QUATOS_AM2	                           20
-QUATOS_L1_K1	                        7
-QUATOS_MAX_OUT	                        5
-QUATOS_PROP_K1	                       80
 QUATOS_J_PITCH	        0.000593540025875
 QUATOS_J_ROLL	        0.000482600007672
 QUATOS_J_YAW	         0.00103879999369
