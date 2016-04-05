@@ -63,7 +63,7 @@ There is also a **gimbal/camera** modeled in the sim (the funny "clown ball" dan
 
 ## Troubleshooting
 
-If you get an error when starting jMAVSim, try to find the "normal human" readable part in the message (between all the code-and-geek-looking stuff).  Sometimes it will actually make sense, like when it tries to tell you that it **can't open the serial (COM) port you specified** (this is the most common error).  In any case, someone will need to know what the error said before they can possibly help you diagnose the issue, so don't just ignore it.
+If you get an error when starting jMAVSim, please make a note of it so someone can help you diagnose the issue. After all the initial program resources (graphics/etc) are loaded, any errors or warnings will appear in the message window of the main GUI as well as in the console (command prompt) window.  Common error messages should be fairly self-explanatory, like if it can't open the COM port you specified.
 
 Other than actually starting the sim, the most likely problem is going to be performance issues.  The computer running jMAVSim is being asked to do a lot at once, and it needs to do it as near real-time as possible.  Which desktop operating systems aren't always good at.  Then there's also the 3D graphics involved, which isn't something Java is especially known for.
 
