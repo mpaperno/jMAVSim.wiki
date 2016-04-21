@@ -71,10 +71,7 @@ Other than actually starting the sim, the most likely problem is going to be per
 
 Anyway, if you run into performance issues, here are some things to try:
 
-* If you have a decent amount of RAM in the computer (you should!), tell Java to use more of it.  Add `-Xmx512m` option to your startup command, like so:  
-    `java -Xmx512m -jar jmavsim_run.jar ...`  
-    Where _512m_ is the size in MB. You can specify more than 512MB (eg. `1g` for 1GB), though it shouldn't be necessary.
-* Try running the sim a bit slower.  Use the `-r <Hz>` startup option, where `<Hz>` is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  400 is minimum and will not be as smooth, but should still work.
+* Try running the sim a bit slower.  Use the `-r <Hz>` startup option, where `<Hz>` is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  If you have to go lower than 200 or so, something else is probably wrong.
 * Turn off anti-aliasing. Use the `-no-aa` option with jMAVSim, but keep in mind that your graphics driver may override the application settings (the graphics driver options would need to be set to "allow application to decide" or something similar.
 * Hide the HUD after startup -- use the `H` key.
 * Make sure nothing else is running on your computer.  **Especially anti-virus** programs or other "invasive species" of that sort.  Many people don't realize how much junk is running in the background on their computer, a lot of which they never even use.  AV can cause your computer to seem to freeze up for some moments, which definitely won't be good for the simulator (remember that thing about real-time?).
