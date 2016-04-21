@@ -67,14 +67,10 @@ QUATOS_L1_K1	                        7
 QUATOS_MAX_OUT	                        5
 QUATOS_PROP_K1	                       80
 
-# The gimbal outputs are optional
-GMBL_PITCH_PORT	                        7
-GMBL_TILT_PORT	                        7
-GMBL_ROLL_PORT	                        8
 
 # The rest of the params below have to match the simulator setup, so do not change them.
 # The motor outputs can be moved to any port however, it doesn't matter which 4 are used, 
-#   as long as the overall mix is preserved.
+#   as long as the overall mix is preserved. Motor outputs are disabled while simulator is active.
 # For PID controller, just use a standard Quad-X mix from QGC, on any 4 ports.
 
 CTRL_FACT_THRO	                     0.51

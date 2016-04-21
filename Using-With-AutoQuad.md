@@ -53,13 +53,15 @@ That's it... now arm the 'copter and go fly!
 
 ## Notes
 
+Motor outputs on the physical AQ ports (PWM and CAN) are disabled during the simulation.  It should be safe to use ports with motors/ESCs connected, but do excercise caution.  Disconnecting the ESCs entirely would be preferable.  All you actually need powered is the AQ itself and some radio input (onboard or external Rx).
+
 Press `F1` key to get a list of all available key commands. **SPACE bar resets everything**, and also resets the AQ UKF (filter) back to defaults (otherwise it may get confused about the current orientation & position).  You may need to give the UKF a few moments to settle down after a reset (watch the HUD in QGC to see what's going on in real-time).
 
 Some touches with the ground are "survivable" but if you really drill it in, just hit SPACE to reset.  
 
 The MR modeled by the simulation is, by default, is a small **250g, 200mm dia. X-quad with 5" rotors** (roughly, anyway).  It can be tuned (via AQ settings) to very agile or docile, as you prefer.  This does mean that if the wind in the simulation gets too strong, it will carry the little thing away (just like in real life!).  It also means that the **1kg Quatos license** which came with your AQ M4 will work in the sim.  The PID controller works fine as well.
 
-There is also a **gimbal/camera** modeled in the sim (the funny "clown ball" dangling underneath the model).  If you set up your AQ with gimbal outputs, the simulated gimbal will be controlled as well.  It doesn't matter which port(s) you specify for the gimbal output(s), just use any available.  To view from the gimbal camera, press the `G` key in the sim.  You will most likely need to tune the AQ gimbal settings to smooth out the gimbal movements.
+There is also a **gimbal/camera** modeled in the sim (the funny "clown ball" dangling underneath the model).  If you set up your AQ with gimbal outputs, the simulated gimbal will be controlled as well.  It doesn't matter which port(s) you specify for the gimbal output(s), just use any free port number.  **Gimbal output ports are active during simulation.**  Do not use a port with a real motor/gimbal connected.  To view from the gimbal camera, press the `G` key in the sim.  You will most likely need to tune the AQ gimbal settings to smooth out the gimbal movements.
 
 ## Troubleshooting
 
