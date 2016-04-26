@@ -1,6 +1,6 @@
 # Using jMAVSim With AutoQuad
 
-###### Warning: work in progress! Some links and details may still be missing.
+For more information and assistance check the [AutoQuad Forums discussion thread](http://forum.autoquad.org/viewtopic.php?f=32&t=4831).
 
 ## Setup
 
@@ -71,7 +71,7 @@ Other than actually starting the sim, the most likely problem is going to be per
 
 Anyway, if you run into performance issues, here are some things to try:
 
-* Try running the sim a bit slower.  Use the `-r <Hz>` startup option, where `<Hz>` is a speed. The AQ version runs at 800 Hz by default.  Try lowering that in steps of 100.  If you have to go lower than 200 or so, something else is probably wrong.
+* Try running the sim a bit slower or faster.  Use the `-r <Hz>` startup option, where `<Hz>` is a speed. The AQ version runs at 400 Hz by default. Try lowering or raising that in steps of 100, within a range of 100 to 800 Hz.
 * Turn off anti-aliasing. Use the `-no-aa` option with jMAVSim, but keep in mind that your graphics driver may override the application settings (the graphics driver options would need to be set to "allow application to decide" or something similar.
 * Hide the HUD after startup -- use the `H` key.
 * Make sure nothing else is running on your computer.  **Especially anti-virus** programs or other "invasive species" of that sort.  Many people don't realize how much junk is running in the background on their computer, a lot of which they never even use.  AV can cause your computer to seem to freeze up for some moments, which definitely won't be good for the simulator (remember that thing about real-time?).
