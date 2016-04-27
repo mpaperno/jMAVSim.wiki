@@ -17,6 +17,10 @@ First you will need some "things."
 7. AQ setup [params file](/mpaperno/jMAVSim/wiki/etc/HILS-test-PARAMS.txt) and (optionally) Quatos [motor mix file](/mpaperno/jMAVSim/wiki/etc/HILS-quatos-test.mix). (Right-click the links and Save As...)
 7. A good USB cable.  (Saved the easiest for last! ;-) )
 
+**It is highly recommended that you disconnect (or do not provide battery power to) the motors/ESCs before running the simulator.** There are some safeguards in the firmware to prevent motors from running, but it is better to be safe.  All you actually need powered is the AQ itself and some radio input (on-board or external Rx).
+
+**If you do have motors connected and powered, be sure to disarm the AQ before exiting the simulator mode.**
+
 Now get your M4 and USB cable ready -- save the current onboard params if you care about them.  You will not be able to use Mavlink over the USB link (while sim is running) so you'll probably also want a serial/BT connection ready to go, it's much simpler to set up that way.  You can also run QGC on a separate computer from the sim (for performance reasons or just to have a 2nd screen).
 
 The params file you downloaded has all the required settings to match the sim (and some PID/Quatos tuning).  It does not include stuff like radio setup, comm settings, and so on... those are up to you. Just set it up like you would any normal quad.  The params are set for Quatos.  To use PIDs, just load a predefined Quad X mix, save and reboot.  The Quatos mixing table from the link above makes it simple to switch back.
