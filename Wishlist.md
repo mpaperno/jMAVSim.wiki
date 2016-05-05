@@ -1,5 +1,7 @@
 # Wishlist
 
+- [ ] Connect/disconnect serial port w/out restarting sim. 
+- [ ] GUI for selecting MAV connection type and details (port/speed/etc) after startup.
 - [ ] Read startup options from config file.
 - [ ] Read model definition from config file (XML).
 - [ ] Make more/all options currently set with `DEFAULT_xxx` constants in Simulator.java be user-configurable (w/out rebuild).
